@@ -1,0 +1,3 @@
+```release-note:note
+The build now uses Go 1.27.5 and `golang.org/x/net` v0.64.0. These versions have fixes for known vulnerabilities in the Go standard library and in the HTTP/2 code. To build the provider from source, you now need Go 1.27.5 or later. This does not change the behavior of the provider. (#208)
+```

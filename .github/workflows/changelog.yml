@@ -1,0 +1,43 @@
+# Each pull request that changes what users see adds a changelog entry file.
+name: Changelog
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changelog:
+    name: Changelog entry
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Dependabot pull requests change no user behavior. The skip-changelog label
+    # marks any other pull request that changes no user behavior.
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      !contains(github.event.pull_request.labels.*.name, 'skip-changelog')
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check the entry file
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          file=".changelog/${PR}.txt"
+          if [[ ! -f "${file}" ]]; then
+            echo "error: add ${file} with a release-note block." >&2
+            echo "If the change is not visible to users, add the skip-changelog label to this pull request." >&2
+            exit 1
+          fi
+          ./scripts/changelog.sh check

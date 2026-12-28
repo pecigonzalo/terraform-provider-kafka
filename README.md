@@ -124,7 +124,7 @@ own containers on free ports, so runs can execute in parallel.
 
 ## Changelog entries
 
-Each pull request that changes what users see adds one file to the directory `.changelog/`. Name the file with the number of your pull request and `.txt`, for example `.changelog/154.txt`. The name has only digits before `.txt`. A change that only affects the code, the tests or the build needs no file.
+Each pull request that changes what users see adds one file to the directory `.changelog/`. Name the file with the number of your pull request and `.txt`, for example `.changelog/154.txt`. The name has only digits before `.txt`. A change that only affects the code, the tests or the build needs no file. The `Changelog entry` check fails a pull request that changes what users see and has no file. Add the `skip-changelog` label to a pull request with no such change. Dependabot pull requests pass the check without a label.
 
 The file has one block for each entry. A block has this form:
 

@@ -45,5 +45,5 @@ output "kafka_topic_resource" {
 }
 
 output "kafka_topic_data" {
-  value = kafka_topic.example
+  value = data.kafka_topic.example
 }

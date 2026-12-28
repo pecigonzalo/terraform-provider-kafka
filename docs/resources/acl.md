@@ -56,3 +56,13 @@ resource "kafka_acl" "orders_consumers" {
 ### Read-Only
 
 - `id` (String) ACL id: the seven attributes joined by `|` in this order: `resource_type`, `resource_name`, `resource_pattern_type`, `principal`, `host`, `operation`, `permission_type`. A `|` or `%` inside a value is written as `%7C` or `%25`. Example: `topic|orders|literal|User:alice|*|read|allow`.
+
+## Import
+
+Import is supported using the following syntax:
+
+The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+
+```shell
+terraform import kafka_acl.read_orders 'topic|orders|literal|User:alice|*|read|allow'
+```

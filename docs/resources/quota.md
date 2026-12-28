@@ -90,3 +90,13 @@ Optional:
 
 - `default` (Boolean) Set to `true` to apply the quota to the default entity, which covers every entity of this type without a more specific quota. Set either `name` or `default`.
 - `name` (String) Name of the entity. Set either `name` or `default`.
+
+## Import
+
+Import is supported using the following syntax:
+
+The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+
+```shell
+terraform import kafka_quota.billing 'user=alice,client-id=billing'
+```

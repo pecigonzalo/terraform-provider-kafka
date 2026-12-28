@@ -1,3 +1,0 @@
-```release-note:note
-The documentation now has guides for quick start, authentication, AWS MSK, and troubleshooting. It also has import examples for the `kafka_acl`, `kafka_quota`, and `kafka_topic` resources. (#212)
-```

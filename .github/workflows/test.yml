@@ -74,6 +74,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7
         with:
+          version: v2.20.0
           args: check
 
   # Build all release files for all platforms. This finds cross-compile and
@@ -94,6 +95,7 @@ jobs:
           cache: true
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7
         with:
+          version: v2.20.0
           args: release --snapshot --clean --skip=sign
 
   generate:

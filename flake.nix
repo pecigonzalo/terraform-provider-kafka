@@ -21,9 +21,9 @@
             tools.go_1_27
             tools.golangci-lint
             tools.govulncheck
+            tools.goreleaser
           ] ++ (with pkgs; [
             gopls
-            goreleaser
             gnumake
             terraform
             kcat

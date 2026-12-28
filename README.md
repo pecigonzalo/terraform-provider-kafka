@@ -134,7 +134,7 @@ Text of the entry. (#154)
 ```
 ````
 
-Write the text of the entry in the same style as the existing entries. Start with the thing that changes, for example `resource/`kafka_topic`:` or `provider:`. End the text with the number of your pull request in parentheses, for example `(#154)`. The build prints the text as you write it.
+Write the text of the entry in the same style as the existing entries. Start with the part that changes: `provider:` for the provider configuration, ``resource/`kafka_topic`:`` for a resource, or ``data-source/`kafka_topic`:`` for a data source. A new resource or data source starts with its name, because the build adds the label. End the text with the number of your pull request in parentheses, for example `(#154)`. The build prints the text as you write it.
 
 Use one of these types:
 

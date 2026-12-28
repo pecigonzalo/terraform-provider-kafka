@@ -3,5 +3,5 @@ provider: The provider keeps cluster information for 2 seconds at most. Reads se
 ```
 
 ```release-note:note
-data source/`kafka_topic`: The data source uses the new client. (#173)
+data-source/`kafka_topic`: The data source uses the new client. (#173)
 ```
